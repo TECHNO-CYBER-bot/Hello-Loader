@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smooth Bounce</title>
+<style>
+    body {
+        /* Smooth crimson to gold animated gradient */
+        background: linear-gradient(135deg, crimson, #ff6f61, gold);
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        margin: 0;
+    }
+
+    /* Smooth background movement */
+    @keyframes gradientShift {
+        0% { background-position: 0% 70%; }
+        50% { background-position: 100% 70%; }
+        100% { background-position: 0% 70%; }
+    }
+
+    span {
+        font-size: 100px;
+        color: #fff;
+        font-family: 'Arial';
+        text-transform: uppercase;
+        display: inline-block;
+        animation: bounce 1.5s ease-in-out infinite;
+        position: relative;
+    }
+
+    /* Delay each letter for wave effect */
+    h1 span:nth-child(1) { animation-delay: 0.1ss; }
+    h1 span:nth-child(2) { animation-delay: 0.2s; }
+    h1 span:nth-child(3) { animation-delay: 0.3s; }
+    h1 span:nth-child(4) { animation-delay: 0.4s; }
+    h1 span:nth-child(5) { animation-delay: 0.5s; }
+
+    /* Smooth bounce keyframes */
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateY(0);
+            text-shadow: none;
+        }
+        50% {
+            transform: translateY(-70px);
+            text-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+    }
+</style>
+</head>
+<body>
+    <h1>
+        <span>H</span>
+        <span>E</span>
+        <span>L</span>
+        <span>L</span>
+        <span>O</span>
+    </h1>
+</body>
+</html>
